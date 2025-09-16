@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>charity: water — Landing Page</title>
+
+  <!--
+    ✅ What I changed
+    - Switched to a charity: water–style palette (yellow/black/white) to mirror your Canva.
+    - Chose bold, friendly Google Fonts similar to common Canva choices: Montserrat (headings) + Inter (body).
+      If your Canva uses different fonts, swap the link and the two CSS variables below.
+    - Placed your six provided images into the layout (hero, story, impact, testimonials).
+
+    🔁 Image setup
+    Save these six files into an /assets folder in your repo and keep the filenames below.
+      1) hero-woman-water-pot.jpg  (your image #1)
+      2) portrait-girl-reflection.jpg (your image #2)
+      3) hands-water-splash.jpg (your image #3)
+      4) girl-two-glasses.jpg (your image #4)
+      5) girl-hijab-glass.jpg (your image #5)
+      6) boy-smiling-pump.jpg (your image #6)
+
+    Then deploy; replace copy/links to match your Canva exactly.
+  -->
+
+  <!-- Fonts (swap if your Canva uses different ones) -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* =============================
+       THEME TOKENS (edit if needed)
+       ============================= */
+    :root {
+      /* charity: water–style palette */
+      --brand: #ffd200;          /* yellow */
+      --brand-700: #e6bf00;      /* darker yellow */
+      --ink-900: #0b0b0b;        /* near-black for headings */
+      --ink-700: #232323;        /* body text */
+      --ink-500: #666666;        /* muted */
+      --bg: #ffffff;             /* page */
+      --bg-alt: #f7f7f7;         /* light section */
+      --ring: rgba(255,210,0,.35);
+
+      --r-sm: 10px;
+      --r-md: 14px;
+      --r-lg: 18px;
+      --shadow-sm: 0 1px 2px rgba(0,0,0,.06);
+      --shadow-md: 0 12px 36px rgba(0,0,0,.14);
+
+      --maxw: 1120px;
+      --gutter: 1rem;
+    }
+
+    /* =============================
+       Base
+       ============================= */
+    *, *::before, *::after { box-sizing: border-box; }
+    html:focus-within { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      --font-head: "Montserrat", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; /* swap if needed */
+      --font-body: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;      /* swap if needed */
+      font-family: var(--font-body);
+      color: var(--ink-700);
+      background: var(--bg);
+      line-height: 1.6;
+    }
+    h1, h2, h3, .brand { font-family: var(--font-head); color: var(--ink-900); }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: var(--maxw); margin-inline: auto; padding-inline: var(--gutter); }
+    .section { padding: 4rem 0; }
+    .section-tight { padding: 3rem 0; }
+    .muted { color: var(--ink-500); }
+
+    .eyebrow { display:inline-flex; align-items:center; gap:.5rem; background: rgba(255,210,0,.18); color: #5c4a00; padding:.35rem .7rem; border-radius: 999px; font-weight:800; font-size:.88rem; letter-spacing:.15px; }
+
+    /* Buttons */
+    .btn { display:inline-block; padding: .95rem 1.2rem; border-radius: 999px; font-weight: 900; border:2px solid transparent; box-shadow: var(--shadow-sm); transition: transform .06s ease, box-shadow .2s ease, background .2s ease, border-color .2s ease; }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary { background: var(--brand); color:#0b0b0b; }
+    .btn-primary:hover { background: var(--brand-700); }
+    .btn-outline { background:#fff; border-color: #0b0b0b; color: #0b0b0b; }
+    .btn-outline:hover { background:#0b0b0b; color:#fff; }
+
+    /* Header */
+    header { position: sticky; top: 0; z-index: 20; backdrop-filter: saturate(1.2) blur(8px); background: rgba(255,255,255,.92); border-bottom:1px solid #ececec; }
+    .nav { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding: .9rem 0; }
+    .brand { display:flex; align-items:center; gap:.7rem; letter-spacing:.2px; font-weight:900; }
+    .brand-logo { width:36px; height:36px; border-radius:10px; background: var(--brand); border: 2px solid #0b0b0b; }
+    .nav-links { display:flex; flex-wrap:wrap; gap:.5rem; }
+    .nav-links a { padding:.5rem .75rem; border-radius: .6rem; font-weight:800; color: var(--ink-700); }
+    .nav-links a:hover { background: rgba(0,0,0,.06); }
+
+    /* Hero */
+    .hero { position: relative; overflow: clip; border-bottom:1px solid #ececec; }
+    .hero-inner { display:grid; gap:2rem; align-items:center; grid-template-columns: 1.08fr 1fr; padding: 2.5rem 0 3rem; }
+    @media (max-width: 930px){ .hero-inner { grid-template-columns: 1fr; } }
+    .hero h1 { font-size: clamp(2rem, 3vw + 1rem, 3.2rem); line-height:1.05; margin:.25rem 0 .7rem; letter-spacing:.2px; }
+    .hero p { font-size: clamp(1rem, 1.05vw + .6rem, 1.15rem); margin: 0 0 1.2rem; }
+    .hero-ctas { display:flex; gap:.75rem; flex-wrap:wrap; align-items:center; }
+    .hero-art { position: relative; border-radius: var(--r-lg); overflow:hidden; border:1px solid #e5e5e5; background:#fff; box-shadow: var(--shadow-sm); }
+    .hero-art img { aspect-ratio: 4/3; object-fit: cover; }
+    .caption { font-size:.9rem; padding:.7rem; border-top:1px solid #ececec; color: var(--ink-500); }
+
+    /* Trust logos */
+    .trust { display:grid; grid-template-columns: repeat(5, 1fr); gap: 1.25rem; align-items:center; opacity:.9; }
+    @media (max-width: 900px){ .trust { grid-template-columns: repeat(3, 1fr);} }
+    @media (max-width: 540px){ .trust { grid-template-columns: repeat(2, 1fr);} }
+    .trust img { width: 100%; filter: grayscale(1) contrast(1.1); opacity:.9; }
+
+    /* Feature cards */
+    .grid-3 { display:grid; gap: 1.25rem; grid-template-columns: repeat(3, 1fr); }
+    @media (max-width: 930px){ .grid-3 { grid-template-columns: 1fr; } }
+    .card { background: #fff; border:1px solid #ececec; border-radius: var(--r-md); padding: 1.25rem; box-shadow: var(--shadow-sm); }
+    .card h3 { margin:.25rem 0 .35rem; color: var(--ink-900); }
+    .icon { width: 44px; height: 44px; border-radius: 10px; background: var(--brand); display:grid; place-items:center; border:2px solid #111; font-weight:900; color: #111; }
+
+    /* Split block */
+    .split { display:grid; gap:1.6rem; grid-template-columns: 1.1fr 1fr; align-items:center; }
+    @media (max-width: 930px){ .split { grid-template-columns: 1fr; } }
+    .media { border-radius: var(--r-lg); overflow:hidden; border:1px solid #e5e5e5; background:#fff; box-shadow: var(--shadow-sm); }
+    .media img { aspect-ratio: 16/10; object-fit: cover; }
+
+    /* Stats */
+    .stats { display:grid; grid-template-columns: repeat(4, 1fr); gap:1rem; }
+    @media (max-width: 930px){ .stats { grid-template-columns: repeat(2, 1fr);} }
+    .stat { text-align:center; padding:1rem; border-radius: var(--r-md); background: var(--bg-alt); border:1px solid #ececec; }
+    .stat .num { font-size: clamp(1.6rem, 2vw + 1rem, 2.4rem); font-weight: 900; color: var(--ink-900); line-height:1; }
+
+    /* Testimonials */
+    .quotes { display:grid; gap:1rem; grid-template-columns: repeat(3, 1fr); }
+    @media (max-width: 930px){ .quotes { grid-template-columns: 1fr; } }
+    .quote { background:#fff; border:1px solid #ececec; border-radius: var(--r-md); padding:1.25rem; box-shadow: var(--shadow-sm); }
+    .quote .who { display:flex; align-items:center; gap:.75rem; margin-top:.75rem; }
+    .avatar { width:40px; height:40px; border-radius:50%; object-fit:cover; border:1px solid #e5e5e5; }
+
+    /* Steps */
+    .steps { display:grid; gap:1rem; grid-template-columns: repeat(3, 1fr); }
+    @media (max-width: 930px){ .steps { grid-template-columns: 1fr; } }
+    .step { background:#fff; border:1px solid #ececec; border-radius: var(--r-md); padding:1.25rem; box-shadow: var(--shadow-sm); }
+    .step .n { width:34px; height:34px; border-radius:8px; display:grid; place-items:center; font-weight:900; color:#0b0b0b; background: var(--brand); border:2px solid #111; }
+
+    /* FAQ */
+    .faq { display:grid; gap:1rem; grid-template-columns: 1fr 1fr; }
+    @media (max-width: 930px){ .faq { grid-template-columns: 1fr; } }
+    .q { background:#fff; border:1px solid #ececec; border-radius: var(--r-md); padding:1rem 1.1rem; box-shadow: var(--shadow-sm); }
+
+    /* CTA band */
+    .cta { background: var(--brand); border:2px solid #0b0b0b; border-radius: var(--r-lg); padding: 2rem; text-align:center; box-shadow: var(--shadow-sm); }
+    .cta h2 { margin:.25rem 0 .6rem; color: #0b0b0b; }
+
+    /* Footer */
+    footer { border-top:1px solid #ececec; padding:2rem 0; font-size:.95rem; }
+    .footer-grid { display:grid; grid-template-columns: 1.2fr .8fr .8fr .8fr; gap:1.25rem; }
+    @media (max-width: 930px){ .footer-grid { grid-template-columns: 1fr; } }
+    .footer-col h4 { margin:.2rem 0 .6rem; color: var(--ink-900); }
+    .footer-col a { display:block; padding:.25rem 0; color: var(--ink-700); font-weight:700; }
+    .legal { display:flex; flex-wrap:wrap; gap:.75rem; align-items:center; justify-content:space-between; margin-top:1rem; color: var(--ink-500); }
+
+    /* Accessibility */
+    :focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; border-radius: 6px; }
+  </style>
+</head>
+<body>
+  <!-- =============================
+       HEADER
+       ============================= -->
+  <header>
+    <div class="container nav">
+      <a href="#top" class="brand" aria-label="Go to homepage">
+        <div class="brand-logo" aria-hidden="true"></div>
+        <span>charity: water</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#features">Projects</a>
+        <a href="#impact">Impact</a>
+        <a href="#how">How it works</a>
+        <a href="#faq">FAQ</a>
+        <a class="btn btn-primary" href="#cta">Donate</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- =============================
+       HERO
+       ============================= -->
+  <main id="top" class="hero">
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <span class="eyebrow">Clean water changes everything</span>
+        <h1>Bring clean and safe water to people in need.</h1>
+        <p>Millions live without clean water. With your help, you can change that.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="#cta">Donate Now</a>
+          <a class="btn btn-outline" href="#features">Explore Projects</a>
+        </div>
+      </div>
+      <figure class="hero-art">
+        <img src="assets/hero-woman-water-pot.jpg" alt="Woman collecting water in a vibrant sari" />
+        <figcaption class="caption">Your support brings clean, safe water closer to home.</figcaption>
+      </figure>
+    </div>
+  </main>
+
+  <!-- =============================
+       TRUST (optional logos)
+       ============================= -->
+  <section class="section section-tight">
+    <div class="container">
+      <p class="muted" style="text-align:center; margin:.25rem 0 1rem;"></p>
+      <div class="trust">
+        <img src="hero-woman-water-pot.jpg" alt="Partner logo 1" />
+        <img src="https://dummyimage.com/280x120/ffffff/aaa&text=Logo+2" alt="Partner logo 2" />
+        <img src="https://dummyimage.com/280x120/ffffff/aaa&text=Logo+3" alt="Partner logo 3" />
+        <img src="https://dummyimage.com/280x120/ffffff/aaa&text=Logo+4" alt="Partner logo 4" />
+        <img src="https://dummyimage.com/280x120/ffffff/aaa&text=Logo+5" alt="Partner logo 5" />
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================
+       FEATURES (3 cards)
+       ============================= -->
+  <section id="features" class="section">
+    <div class="container">
+      <div style="max-width:720px; margin:0 auto 1.2rem; text-align:center;">
+        <span class="eyebrow">What your gift does</span>
+        <h2 style="margin:.35rem 0 .5rem;">From first drop to flourishing communities</h2>
+        <p class="muted">Swap the copy and headings here to match your Canva layout precisely.</p>
+      </div>
+
+      <div class="grid-3">
+        <article class="card">
+          <div class="icon">1</div>
+          <h3>Build reliable sources</h3>
+          <p>Protect springs, drill wells, and install community taps engineered to last.</p>
+        </article>
+        <article class="card">
+          <div class="icon">2</div>
+          <h3>Enable healthy habits</h3>
+          <p>Hygiene training and local leadership keep systems maintained and water safe.</p>
+        </article>
+        <article class="card">
+          <div class="icon">3</div>
+          <h3>Unlock opportunity</h3>
+          <p>With water close to home, kids are in school and families can thrive.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================
+       STORY / MISSION (split)
+       ============================= -->
+  <section class="section" style="background:var(--bg-alt); border-block:1px solid #ececec;">
+    <div class="container split">
+      <div>
+        <span class="eyebrow">Our mission</span>
+        <h2 style="margin:.35rem 0 .5rem;">We’re on a mission to end the water crisis.</h2>
+        <p>Every project is led with transparency and designed with local partners. Your donation funds sustainable water solutions and long‑term maintenance so communities have water for years to come.</p>
+        <div style="margin-top:1rem; display:flex; gap:.75rem; flex-wrap:wrap;">
+          <a class="btn btn-primary" href="#cta">Take Action</a>
+          <a class="btn btn-outline" href="#impact">See Impact</a>
+        </div>
+      </div>
+      <figure class="media">
+        <img src="assets/portrait-girl-reflection.jpg" alt="Young woman standing near reflective water" />
+      </figure>
+    </div>
+  </section>
+
+  <!-- =============================
+       IMPACT / STATS + strong imagery
+       ============================= -->
+  <section id="impact" class="section">
+    <div class="container">
+      <div style="max-width:720px; margin:0 auto 1.2rem; text-align:center;">
+        <span class="eyebrow">Impact</span>
+        <h2 style="margin:.35rem 0 .5rem;">Your generosity at work</h2>
+        <p class="muted">Replace the numbers with your latest figures.</p>
+      </div>
+
+      <div class="stats" style="margin-bottom:1.25rem;">
+        <div class="stat"><div class="num">1,200+</div><div class="muted">Supporters</div></div>
+        <div class="stat"><div class="num">98%</div><div class="muted">Program reach</div></div>
+        <div class="stat"><div class="num">$500K</div><div class="muted">Raised to date</div></div>
+        <div class="stat"><div class="num">35</div><div class="muted">Communities served</div></div>
+      </div>
+
+      <figure class="media">
+        <img src="assets/hands-water-splash.jpg" alt="Hands being washed in clear flowing water" />
+      </figure>
+    </div>
+  </section>
+
+  <!-- =============================
+       TESTIMONIALS (3 quotes)
+       ============================= -->
+  <section class="section" style="background:var(--bg-alt); border-block:1px solid #ececec;">
+    <div class="container">
+      <div style="max-width:720px; margin:0 auto 1.2rem; text-align:center;">
+        <span class="eyebrow">What people say</span>
+        <h2 style="margin:.35rem 0 .5rem;">Stories from the field</h2>
+      </div>
+      <div class="quotes">
+        <figure class="quote">
+          <blockquote>“We used to walk hours for water. Now it’s a few steps from home.”</blockquote>
+          <figcaption class="who"><img class="avatar" src="assets/girl-two-glasses.jpg" alt="Child smiling and holding two glasses" /><div><strong>Community Member</strong><div class="muted">Bangladesh</div></div></figcaption>
+        </figure>
+        <figure class="quote">
+          <blockquote>“Safe water means my children stay in school and stay healthy.”</blockquote>
+          <figcaption class="who"><img class="avatar" src="assets/girl-hijab-glass.jpg" alt="Girl with glass of clean water" /><div><strong>Parent</strong><div class="muted">Indonesia</div></div></figcaption>
+        </figure>
+        <figure class="quote">
+          <blockquote>“This tap changed everything for our village.”</blockquote>
+          <figcaption class="who"><img class="avatar" src="assets/boy-smiling-pump.jpg" alt="Boy smiling at village water point" /><div><strong>Village Leader</strong><div class="muted">Ethiopia</div></div></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================
+       HOW IT WORKS (3 steps)
+       ============================= -->
+  <section id="how" class="section">
+    <div class="container">
+      <div style="max-width:720px; margin:0 auto 1.2rem; text-align:center;">
+        <span class="eyebrow">How it works</span>
+        <h2 style="margin:.35rem 0 .5rem;">Give with confidence</h2>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="n">1</div><h3>Choose your impact</h3><p>Select a donation or monthly pledge that fits your goals.</p></div>
+        <div class="step"><div class="n">2</div><h3>Transparent funding</h3><p>We track every dollar and share progress from the field.</p></div>
+        <div class="step"><div class="n">3</div><h3>See change</h3><p>Clean water unlocks health, education, and opportunity.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================
+       CTA BAND
+       ============================= -->
+  <section id="cta" class="section">
+    <div class="container">
+      <div class="cta">
+        <span class="eyebrow" style="background:rgba(0,0,0,.1); color:#0b0b0b;">Ready?</span>
+        <h2>Make a difference today</h2>
+        <p class="muted" style="color:#1a1a1a;">Your gift brings clean, safe water to families around the world.</p>
+        <div style="margin-top: .75rem; display:flex; gap:.75rem; justify-content:center; flex-wrap:wrap;">
+          <a class="btn btn-outline" href="#">Give Monthly</a>
+          <a class="btn btn-primary" href="#">Donate Once</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================
+       FAQ
+       ============================= -->
+  <section id="faq" class="section section-tight" style="background:var(--bg-alt); border-block:1px solid #ececec;">
+    <div class="container">
+      <div style="max-width:720px; margin:0 auto 1.2rem; text-align:center;">
+        <span class="eyebrow">FAQ</span>
+        <h2 style="margin:.35rem 0 .5rem;">Quick answers</h2>
+      </div>
+      <div class="faq">
+        <div class="q"><strong>Where does my donation go?</strong><p class="muted">Directly to clean water projects and long‑term maintenance with local partners.</p></div>
+        <div class="q"><strong>Is my gift tax‑deductible?</strong><p class="muted">Yes—add your organization’s standard statement here.</p></div>
+        <div class="q"><strong>How can I get involved?</strong><p class="muted">Start a fundraiser, give monthly, or volunteer with our community.</p></div>
+        <div class="q"><strong>Can my company partner with you?</strong><p class="muted">Yes—contact our partnerships team to learn more.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================
+       FOOTER
+       ============================= -->
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <div class="brand" style="margin-bottom:.4rem;">
+          <div class="brand-logo" aria-hidden="true"></div>
+          <span>charity: water</span>
+        </div>
+        <p class="muted">Short mission line or address. Replace with your real contact info and links.</p>
+      </div>
+      <div class="footer-col"><h4>Company</h4>
+        <a href="#">About</a>
+        <a href="#">Impact</a>
+        <a href="#">Careers</a>
+      </div>
+      <div class="footer-col"><h4>Resources</h4>
+        <a href="#">Blog</a>
+        <a href="#">Press</a>
+        <a href="#">Brand Kit</a>
+      </div>
+      <div class="footer-col"><h4>Help</h4>
+        <a href="#">Contact</a>
+        <a href="#">Support</a>
+        <a href="#">Privacy</a>
+      </div>
+    </div>
+    <div class="container legal">
+      <div>© <span id="year">2025</span> charity: water. All rights reserved.</div>
+      <div style="display:flex; gap:.75rem;">
+        <a href="#">Terms</a>
+        <a href="#">Privacy</a>
+        <a href="#">Cookies</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
